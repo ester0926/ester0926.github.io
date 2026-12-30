@@ -178,7 +178,7 @@ figcaption{font-size:13px;color:var(--mut);padding:8px 12px;border-top:1px solid
   <h3>我做了什麼</h3>
   <p>負責其中 3 個子計畫的模型：拉曼光譜農藥檢測（子計畫三）、稻穗成熟度（子計畫七）、牛隻行為分析（子計畫八）。以 Docker 建置與啟動各子計畫的模型服務，透過 Swagger 逐一比對 endpoint、Request／Response 格式與 Port／Volume 設定；以 MinIO 模擬 S3 物件儲存，用 WSL／curl 建立本地端到端測試。排查過容器啟動即退出（arm64／x86 架構不符）、環境變數缺漏等問題。</p>
   <h3>結果</h3>
-  <p class="res">整理出 12 項規格與實作落差，附重現步驟回報修正。子計畫八以同一支影片實測推論時間：GPU 約 60 秒、8 核 CPU 743 秒，換算到廠商 4 核主機約 1,740 秒，促成規格書修正與 timeout 調整。</p>
+  <p class="res">整理出 12 項規格與實作落差，附重現步驟回報修正。子計畫八以同一支影片實測推論時間：GPU 約 60 秒、8 核 CPU 743 秒，換算到廠商 4 核主機約 1,490 秒，促成規格書修正與 timeout 調整。3 個模型皆通過本地驗證並交付廠商。</p>
   <ul class="tags"><li>Docker</li><li>REST API</li><li>Swagger</li><li>MinIO（S3）</li><li>WSL</li><li>curl</li></ul>
  </div>
 </div></section>

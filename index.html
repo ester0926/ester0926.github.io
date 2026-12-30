@@ -52,14 +52,14 @@ img{display:block;max-width:100%}
   <h1>吳昱瑩</h1>
   <p class="role">AI 應用工程師｜RAG・AI Agent・LLM 應用開發</p>
   <p class="sub">國立中興大學 資訊管理學系 碩士（2026）｜國科會計畫兼任研究助理</p>
-  <p class="intro">正在找 RAG／LLM 應用開發的職缺。這裡整理了我最近做的地端知識庫助理、碩士論文，以及兩個國科會計畫中負責的部分。</p>
+  <p class="intro">正在找 RAG／LLM 應用開發的職缺。這裡整理了我最近做的地端知識庫助理、碩士論文、技術調研 Agent，以及兩個國科會計畫中負責的部分。</p>
   <div class="contact">
    <div><span>Email　</span>ester900926@gmail.com</div>
    <div><span>GitHub　</span><a href="https://github.com/ester0926">github.com/ester0926</a></div>
    <div><span>希望地點　</span>台北・新北・桃園・新竹・苗栗</div>
   </div>
   <nav class="toc" aria-label="專案目錄">
-   <a href="#kb">企業內部 AI 知識庫助理</a><a href="#thesis">碩士論文</a><a href="#taide">神農 TAIDE 計畫</a><a href="#emotion">國科會情緒計畫</a><a href="#aicup">AI CUP 2024</a><a href="#award">獲獎</a>
+   <a href="#kb">企業內部 AI 知識庫助理</a><a href="#thesis">碩士論文</a><a href="#research">技術調研 Agent</a><a href="#taide">神農 TAIDE 計畫</a><a href="#emotion">國科會情緒計畫</a><a href="#aicup">AI CUP 2024</a><a href="#award">獲獎</a>
   </nav>
  </div>
 </header>
@@ -122,6 +122,49 @@ figcaption{font-size:13px;color:var(--mut);padding:8px 12px;border-top:1px solid
   <p class="res">以 84,082 組資料訓練，於 500-candidate 評估達 R@1 30.65%、R@5 66.40%、R@10 79.88%，並設計 7 組消融實驗、hard-negative 測試與 faithfulness 分析，定位模型效果與失效條件。</p>
   <ul class="tags"><li>LLaMA2-7B</li><li>LoRA</li><li>PyTorch</li><li>多模態</li><li>FastAPI</li><li>Streamlit</li></ul>
   <div class="links"><a class="go" href="https://github.com/ester0926/unified-mllm-bgm-recommendation">GitHub 原始碼 →</a><a class="go" href="https://hdl.handle.net/11296/6g2d6h">論文摘要（臺灣博碩士論文網）→</a></div>
+ </div>
+</div></section>
+
+<section class="band case" id="research"><div class="wrap row">
+ <figure><svg viewBox="0 0 600 640" role="img" aria-label="技術調研 Agent 架構圖：Agent 迴圈提出動作，Harness 驗證後透過 MCP server 搜尋與讀網頁，筆記寫成報告後逐句檢查出處" style="display:block;width:100%;height:auto;font-family:inherit">
+  <defs><marker id="ra" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--mut)"/></marker></defs>
+  <g style="fill:var(--bg);stroke:var(--line);stroke-width:2">
+   <rect x="30" y="28" width="250" height="84" rx="8"/><rect x="320" y="28" width="250" height="84" rx="8"/>
+   <rect x="320" y="312" width="250" height="84" rx="8"/><rect x="30" y="312" width="250" height="84" rx="8"/>
+  </g>
+  <rect x="30" y="170" width="540" height="84" rx="8" style="fill:var(--ink)"/>
+  <rect x="30" y="454" width="540" height="158" rx="8" style="fill:var(--bg);stroke:var(--acc);stroke-width:2"/>
+  <g style="stroke:var(--mut);stroke-width:2;fill:none">
+   <path d="M135 112V168" marker-end="url(#ra)"/><path d="M175 170V114" marker-end="url(#ra)"/>
+   <path d="M425 170V114" marker-end="url(#ra)"/><path d="M465 112V168" marker-end="url(#ra)"/>
+   <path d="M445 254V310" marker-end="url(#ra)"/><path d="M320 354H282" marker-end="url(#ra)"/><path d="M155 396V452" marker-end="url(#ra)"/>
+  </g>
+  <g text-anchor="middle" style="fill:var(--ink);font-size:23px;font-weight:700">
+   <text x="155" y="64">Agent 迴圈</text><text x="445" y="64">MCP server</text><text x="445" y="348">筆記</text><text x="155" y="348">寫報告</text>
+   <text x="300" y="206" style="fill:var(--bg)">Harness：驗證、預算、紀錄</text>
+  </g>
+  <g text-anchor="middle" style="fill:var(--mut);font-size:18px">
+   <text x="155" y="93">拆題、決定下一步</text><text x="445" y="93">搜尋、讀網頁（唯讀）</text><text x="445" y="377">重點＋原文片段＋網址</text><text x="155" y="377">每句標出處編號</text>
+   <text x="300" y="235" style="fill:var(--bg);opacity:.8">不合法的動作退回，並告訴模型怎麼改</text>
+   <text x="118" y="148" text-anchor="end">動作</text><text x="192" y="148" text-anchor="start">結果</text>
+  </g>
+  <g style="fill:var(--ink);font-size:20px"><text x="54" y="492" style="font-size:23px;font-weight:700">逐句檢查出處</text>
+   <text x="54" y="530">網址真的讀過？數字和原文一致？</text><text x="54" y="562">不合格：退回重寫一次</text>
+   <text x="54" y="594">仍不合格：標示<tspan style="fill:var(--acc);font-weight:700">「未驗證」</tspan>給讀者看</text></g>
+ </svg><figcaption>系統架構：規則集中在 Harness，報告寫完後由程式逐句檢查</figcaption></figure>
+ <div>
+  <div class="meta"><b>個人專案｜AI Agent＋MCP（原型）</b><span>2026/12</span></div>
+  <h2>Deep Research 技術調研 Agent</h2>
+  <h3>為什麼做</h3>
+  <p>技術評估要反覆搜尋、閱讀和整理；直接問 LLM 雖然快，卻可能編出不存在的數字。這個原型的目標是讓報告的每一句都查得到來源。</p>
+  <h3>我做了什麼</h3>
+  <p>不用 Agent 框架，自己寫 ReAct 迴圈，以 MCP server 提供搜尋與讀網頁工具。由程式限制模型只能讀搜尋結果中的網址、筆記必須附上原文片段，並設定步數與時間上限；報告寫完後逐句檢查出處，51 個 pytest。</p>
+  <h3>結果</h3>
+  <p class="res">以 Gemini 測試，有效的 5 題中，引用的 16 個出處都真的讀過，33 句有 32 句通過檢查。換成地端 3B 模型時，不換模型、只改善錯誤訊息等程式設計，走完流程的題目從 5 題中的 0 題，提升到 6 題中的 3 題。</p>
+  <h3>限制</h3>
+  <p>題數少，每題只跑一次，只能看方向。詢問虛構的模型名稱時，Agent 用名稱相近的模型來回答，逐句檢查抓不到，仍需人工抽查。</p>
+  <ul class="tags"><li>AI Agent</li><li>MCP</li><li>ReAct</li><li>Gemini API</li><li>Ollama</li><li>pytest</li></ul>
+  <a class="go" href="https://github.com/ester0926/deep-research-agent">GitHub 原始碼與評估報告 →</a>
  </div>
 </div></section>
 
